@@ -1,0 +1,50 @@
+
+
+@baseurl = http://localhost:8080
+
+
+### create
+POST {{baseurl}}/api/v1/category
+Content-Type: application/json
+Accept: application/json
+
+
+{
+    "name": "category1",
+    "description": "category1 description"
+}
+
+
+### get all
+GET {{baseurl}}/api/v1/category
+Accept: application/json
+
+
+
+### create
+POST {{baseurl}}/api/v1/product
+Content-Type: application/json
+Accept: application/json
+
+
+{
+    "name": "product1",
+    "description": "product1 description",
+    "price": 100,
+    "tags": ["tag1", "tag2"],
+    "category": {
+        "id": "677391556c25443d4e15935f"
+    }
+}
+
+
+
+### get all
+GET {{baseurl}}/api/v1/product
+Accept: application/json
+
+
+
+### get by id
+GET {{baseurl}}/api/v1/product/67738aea6a6679002007ce6e
+Accept: application/json

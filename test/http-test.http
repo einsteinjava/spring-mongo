@@ -1,0 +1,68 @@
+
+# global variables
+@baseUrl = http://localhost:8080/api/v1
+
+@category_id = "68adb4f57b114c1eba6b16e0"
+# @product_name = Product 1
+
+### Create a new category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{category_id}}",
+  "name": "Category 1",
+  "description": "This is a sample category 1"
+}
+
+
+### Get all categories
+GET {{baseUrl}}/categories
+Accept: application/json
+
+
+### Get category by id
+@category_id=68adb4f57b114c1eba6b16e0
+GET {{baseUrl}}/categories/{{category_id}}
+
+
+
+### Get categories by name
+GET {{baseUrl}}/categories/name/{{category_name}}
+
+
+
+### Create a new product
+@category_id=68adb4f57b114c1eba6b16e0
+POST {{baseUrl}}/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Product 1",
+  "description": "This is a sample product 3",
+  "price": 29.99,
+  "categoryId": "{{category_id}}"
+}
+
+
+### Get all products
+GET {{baseUrl}}/products
+Accept: application/json
+
+
+
+### Get products by name
+GET {{baseUrl}}/products/name/{{product_name}}
+Accept: application/json
+
+### Get products by tags
+GET {{baseUrl}}/products/tags/Tag1
+Accept: application/json
+
+
+### Get products default (no tags)
+GET {{baseUrl}}/products/tags/default
+Accept: application/json
+
